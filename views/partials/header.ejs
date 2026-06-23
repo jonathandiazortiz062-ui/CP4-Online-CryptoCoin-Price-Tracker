@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Price Tracker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body class="d-flex flex-column min-vh-100 m-0">
+    <div class="container-fluid bg-dark">
+        <header class="d-flex justify-content-center py-3">
+            <ul class="nav nav-pills text-white">
+                <!-- Here goes 5 buttons that when clicked will display the price information for each coin -->
+                <!-- All of the li elements here should hit the corresponding get route -->
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="/bitcoin" name="bitcoin"><img src="/coin-icons/bitcoin.png" alt="Bitcoin" width="30" height="30">Bitcoin</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="/ethereum" name="Ethereum"><img src="/coin-icons/ethereum.png" alt="Ethereum" width="30" height="30">Ethereum</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="/tether" name="Tether"><img src="/coin-icons/tether.png" alt="Tether" width="30" height="30">Tether</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="/usd-coin" name="USD Coin"><img src="/coin-icons/usd-coin.png" alt="USD Coin" width="30" height="30">USD Coin</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="/solana" name="Solana"><img src="/coin-icons/solana.png" alt="Solana" width="30" height="30">Solana</a>
+                </li>
+            </ul>
+        </header>
+    </div>
+    <main class="container my-4 flex-grow-1">

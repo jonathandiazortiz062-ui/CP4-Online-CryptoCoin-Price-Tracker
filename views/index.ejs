@@ -1,0 +1,40 @@
+<%- include('partials/header') %>
+    <h1>Crypto Price Tracker</h1>
+    <p>Welcome to the Crypto Price Tracker!</p>
+    <p>Click on the buttons above to view the price information for each coin.</p>
+    <!-- Here there will be a trait that will display the price information for the coin that got clicked in the header-->
+    <div class="row">
+        <div class="col-md-12">
+            <% if(coinName) { %>
+                <h2>
+                    <img src="<%= coinData[coinName].image %>" alt="name of the coin" width="50" height="50">
+                    <%= coinData[coinName].displayName %>
+                </h2>
+
+                <p><span class="fw-bold">Price:</span> $<%= coinData[coinName].current_price %>
+                </p>
+                <p><span class="fw-bold">Market Cap:</span> <%= coinData[coinName].market_cap %>
+                </p>
+                <p><span class="fw-bold">24hr Volume:</span> <%= coinData[coinName].total_volume_24h %>
+                </p>
+                <p><span class="fw-bold">24hr Change:</span> 
+                    <% const pct = coinData[coinName].price_change_percentage_24h || '' %>
+                    <% if (pct.startsWith('-')) { %>
+                        <span style="color: #e63946;"><%= pct %></span>
+                    <% } else { %>
+                        <span><%= pct %></span>
+                    <% } %>
+                </p>
+                <p><span class="fw-bold">Last Updated:</span> <%= new Date(coinData[coinName].last_updated * 1000).toLocaleString() %>
+                </p>
+                <% } else { %>
+                    <p>Please select a coin to view its price information.</p>
+                    <% if (error) { %>
+                        <p class="text-danger"><%= error %></p>     
+                    <% } %>
+            <% } %>
+        </div>
+    </div>
+</div>
+
+    <%- include('partials/footer') %>
